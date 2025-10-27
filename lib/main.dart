@@ -11,25 +11,19 @@ Future<void> main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-    // Print some diagnostics to help debug `configuration-not-found` errors
-    // (these will appear in the device/IDE console)
     print('Firebase initialized successfully.');
     try {
-      // Print list of initialized apps
       print('Firebase.apps: ${Firebase.apps}');
     } catch (e) {
       print('Could not read Firebase.apps: $e');
     }
     try {
       final opts = DefaultFirebaseOptions.currentPlatform;
-      // Print the options object to inspect which platform config is being used.
       print('Used FirebaseOptions: $opts');
     } catch (e) {
       print('Could not read DefaultFirebaseOptions: $e');
     }
   } catch (e, st) {
-    // If initialization fails, we surface the full error + stacktrace so the logs
-    // will help pinpoint issues like missing configuration or platform mismatches.
     print('Firebase.initializeApp error: $e');
     print(st);
   }
@@ -42,7 +36,6 @@ Future<void> registrarUsuarioPrueba() async {
     final email = 'usuario@ejemplo.com';
     final password = '12345678';
 
-    // Intentar registrar
     UserCredential userCredential = await FirebaseAuth.instance
         .createUserWithEmailAndPassword(email: email, password: password);
 
